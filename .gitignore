@@ -1,0 +1,13 @@
+# Local development caches and build outputs
+.npm-cache/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+web/node_modules/
+web/dist/
+web/data/
+installers/build/
+
+# Original XAssistant checkout and downloaded release archive
+/XAssistant/
+/installers/XAssistant-win-x64-v1.0.1.zip

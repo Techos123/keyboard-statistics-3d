@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#eef1ed" />
+    <title>键盘按键统计</title>
+  </head>
+  <body>
+    <div class="app-frame">
+      <header class="topbar">
+        <div class="brand-lockup">
+          <span class="brand-mark" aria-hidden="true">K</span>
+          <div>
+            <p class="brand-kicker">KEYBOARD ACTIVITY</p>
+            <h1>键盘按键统计</h1>
+          </div>
+        </div>
+        <div class="data-status" id="data-status" role="status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="data-status-label">连接中</span>
+        </div>
+      </header>
+
+      <main>
+        <section class="summary-row" aria-label="统计概览">
+          <div class="period-block">
+            <span class="summary-label">统计区间</span>
+            <strong id="period-range">最近三个月</strong>
+          </div>
+          <div class="metric-block">
+            <span class="summary-label">总按键次数</span>
+            <strong id="total-count">—</strong>
+          </div>
+          <div class="metric-block top-key-block">
+            <span class="summary-label">最常用按键</span>
+            <strong id="top-key">—</strong>
+          </div>
+          <div class="metric-block" title="未包含在该 83 键布局中的按键次数">
+            <span class="summary-label">其他按键</span>
+            <strong id="other-count">—</strong>
+          </div>
+          <div class="key-count-block">
+            <strong id="key-count">83</strong>
+            <span>个按键</span>
+          </div>
+        </section>
+
+        <section class="keyboard-section" aria-label="3D 键盘统计">
+          <div class="section-toolbar">
+            <div class="toolbar-caption">
+              <span class="live-indicator"></span>
+              <span>按键热力分布</span>
+            </div>
+            <div class="toolbar-actions">
+              <button class="button button-secondary" id="reset-view" type="button" title="重置键盘视角">
+                重置视角
+              </button>
+              <button class="button button-primary" id="simulate-press" type="button" hidden>
+                模拟按键
+              </button>
+              <button class="button button-secondary" id="data-mode" type="button">
+                演示模式
+              </button>
+            </div>
+          </div>
+
+          <div class="source-notice" id="source-notice" role="status" hidden>
+            <span id="source-message"></span>
+            <a id="install-link" href="https://github.com/xuhk/XAssistant/releases" target="_blank" rel="noreferrer" hidden>获取 XAssistant</a>
+          </div>
+
+          <div class="scene-wrap">
+            <div id="keyboard-scene" role="img" aria-label="可旋转和缩放的 83 键 3D 键盘"></div>
+            <div id="scene-error" class="scene-error" hidden></div>
+            <div id="key-tooltip" class="key-tooltip" role="status" hidden>
+              <strong id="tooltip-name"></strong>
+              <span id="tooltip-count"></span>
+            </div>
+          </div>
+
+          <div class="legend-row">
+            <span class="legend-title">按键颜色</span>
+            <div class="legend-scale" aria-label="颜色由浅到深表示按键次数由少到多">
+              <span>较少</span>
+              <i class="legend-swatch swatch-1"></i>
+              <i class="legend-swatch swatch-2"></i>
+              <i class="legend-swatch swatch-3"></i>
+              <i class="legend-swatch swatch-4"></i>
+              <i class="legend-swatch swatch-5"></i>
+              <span>较多</span>
+            </div>
+            <span class="legend-note">悬停查看精确次数</span>
+          </div>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
